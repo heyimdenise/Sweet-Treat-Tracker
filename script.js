@@ -157,25 +157,25 @@ function loadDrinksFromDB() {
     });
 }
 
-// Calculate monthly statistics
-function updateMonthlyStats() {
+// Calculate yearly statistics
+function updateYearlyStats() {
 
-    // Create a prefix for the selected month
-    const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+    // Create a prefix for the selected year
+    const yearPrefix = `${year}-`;
 
-    let totalMatchas = 0;
+    let totalDrinks = 0;
     const uniqueCafes = new Set();
 
     // Loop through all saved drink entries
     for (const date in drinkEntries) {
 
-        // Only count entries from the selected month
-        if (date.startsWith(monthPrefix)) {
+        // Only count entries from the selected year
+        if (date.startsWith(yearPrefix)) {
 
             const entry = drinkEntries[date];
 
             // Count the drink
-            totalMatchas++;
+            totalDrinks++;
 
             // Add the café to the set
             if (entry.cafe) {
@@ -187,7 +187,7 @@ function updateMonthlyStats() {
     }
 
     // Update the statistics cards
-    matchaCount.textContent = totalMatchas;
+    matchaCount.textContent = totalDrinks;
     cafeCount.textContent = uniqueCafes.size;
 }
 
@@ -203,8 +203,8 @@ function renderCalendar() {
 
     monthYear.textContent = `${monthName} ${year}`;
     
-    // Update monthly statistics
-    updateMonthlyStats();
+    // Update yearly statistics
+    updateYearlyStats();
 
     // Find the first weekday and number of days
     const firstDay = new Date(year, month, 1).getDay();
