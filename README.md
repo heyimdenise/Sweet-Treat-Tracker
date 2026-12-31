@@ -6,6 +6,8 @@ Sweet Treat Tracker is a personal digital drink diary designed to capture the li
 
 Inspired by a love for café culture and sweet treats, this project combines a cozy, pastel aesthetic with practical web development functionality.
 
+[![Visit Sweet Treat Tracker](https://img.shields.io/badge/Visit_Sweet_Treat_Tracker_%E2%99%A1-a66e77?style=for-the-badge)](https://heyimdenise.github.io/Sweet-Treat-Tracker/)
+
 ## 🌷 Features
 
 - **Interactive Calendar** — Navigate between months and select dates to log drink experiences.
