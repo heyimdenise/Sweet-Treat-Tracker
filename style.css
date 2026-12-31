@@ -1,0 +1,583 @@
+body {
+    background-color: #f5f2eb;
+    font-family: Arial, sans-serif;
+}
+
+.calendar {
+    background-color: white;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); 
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day {
+    background-color: #f0eee9;
+    border-radius: 15px;
+    height: 90px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+}
+
+.day:hover {
+    background-color: #dce8d5;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header button {
+    background-color: #f0eee9;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background-color: #ddd8cf;
+}
+
+/* Dark background behind the popup */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+/* White popup window */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    max-width: 85%;
+    text-align: center;
+    position: relative;
+}
+
+/* Close button */
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Photo upload area */
+.upload-placeholder {
+    background-color: #f0eee9;
+    padding: 0;
+    border-radius: 15px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+/* Make the upload area clickable */
+.upload-label {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 15px;
+    transition: background-color 0.2s;
+}
+
+.upload-label:hover {
+    background-color: #dce8d5;
+}
+
+/* Hide the default file input */
+#drink-photo {
+    display: none;
+}
+
+/* Hide the preview until a photo is selected */
+#photo-preview {
+    display: none;
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Highlight the upload area when hovering */
+.upload-placeholder:hover {
+    background-color: #e8e5dc;
+}
+
+
+/* Drink information fields */
+.drink-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.drink-details label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #536b46;
+}
+
+.drink-details input,
+.drink-details select,
+.drink-details textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8dfcc;
+    border-radius: 10px;
+    background-color: #faf9f5;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.drink-details textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+.drink-details input:focus,
+.drink-details select:focus,
+.drink-details textarea:focus {
+    outline: 2px solid #a8bb96;
+}
+
+/* Save drink button */
+#save-drink {
+    background-color: #718762;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#save-drink:hover {
+    background-color: #536b46;
+}
+
+/* Allow scrolling inside the popup */
+.modal-content {
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Calendar day positioning */
+.day {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease;
+}
+
+/* Date number */
+.day-number {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 14px;
+    color: #536b46;
+    z-index: 1;
+}
+
+/* Dates containing a drink */
+.has-drink {
+    background-color: #dce8d5;
+}
+
+/* Keep the date visible over photos */
+.has-drink .day-number {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 4px 7px;
+    border-radius: 8px;
+}
+
+/* Subtle hover animation */
+.day:hover {
+    transform: scale(1.04);
+}
+
+/* Delete drink button */
+#delete-drink {
+    display: none;
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    background-color: #f5e1e1;
+    color: #a65b5b;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#delete-drink:hover {
+    background-color: #eccaca;
+}
+
+/* Monthly statistics container */
+.monthly-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Individual statistics cards */
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 20px 10px;
+    border-radius: 18px;
+}
+
+/* Matcha statistics card */
+.matcha-stat {
+    background-color: #e1ead6;
+    color: #536b46;
+}
+
+/* Café statistics card */
+.cafe-stat {
+    background-color: #f2e0e2;
+    color: #a66e77;
+}
+
+/* Statistics emoji */
+.stat-icon {
+    font-size: 28px;
+}
+
+/* Statistics number */
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Statistics label */
+.stat-label {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Website theme */
+
+:root {
+    --matcha: #718762;
+    --dark-matcha: #536b46;
+    --sage: #e1ead6;
+    --cream: #faf7ef;
+    --blush: #f2e0e2;
+    --rose: #a66e77;
+    --white: #fffdf8;
+    --border: #e2e6d8;
+}
+
+body {
+    background-color: var(--cream);
+    font-family: "Nunito", sans-serif;
+    color: var(--dark-matcha);
+    margin: 0;
+    padding: 20px;
+}
+
+.site-header {
+    text-align: center;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.header-decoration {
+    color: var(--matcha);
+    font-size: 20px;
+    letter-spacing: 8px;
+}
+
+.site-header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--dark-matcha);
+    margin: 10px 0;
+}
+
+.site-header p {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--rose);
+    margin: 0;
+}
+
+.site-footer {
+    text-align: center;
+    font-style: italic;
+    color: var(--matcha);
+    font-size: 13px;
+    margin: 25px 0;
+}
+
+.calendar {
+    background-color: var(--white);
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(83, 107, 70, 0.08);
+}
+
+#month-year {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--dark-matcha);
+}
+
+.calendar-header button {
+    background-color: var(--sage);
+    color: var(--dark-matcha);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calendar-header button:hover {
+    background-color: var(--matcha);
+    color: white;
+}
+
+.weekdays {
+    color: var(--matcha);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.day {
+    background-color: #f2f3e9;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.day:hover {
+    background-color: var(--sage);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(83, 107, 70, 0.12);
+}
+
+.day-number {
+    font-family: "Nunito", sans-serif;
+    font-weight: 600;
+    color: var(--dark-matcha);
+}
+
+.has-drink {
+    border: 2px solid var(--sage);
+}
+
+.has-drink .day-number {
+    background-color: rgba(255, 253, 248, 0.9);
+    border-radius: 8px;
+    padding: 3px 7px;
+}
+
+.monthly-stats {
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.stat-card {
+    border-radius: 20px;
+    padding: 20px 10px;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.matcha-stat {
+    background-color: var(--sage);
+    color: var(--dark-matcha);
+}
+
+.cafe-stat {
+    background-color: var(--blush);
+    color: var(--rose);
+}
+
+.stat-number {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.stat-label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.stats-caption {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 13px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Drink popup redesign */
+
+.modal {
+    background-color: rgba(48, 61, 40, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(48, 61, 40, 0.15);
+}
+
+.modal-content h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--dark-matcha);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+#selected-date {
+    color: var(--matcha);
+    font-size: 14px;
+}
+
+.close-button {
+    color: var(--matcha);
+}
+
+.upload-placeholder {
+    background-color: #f2f3e9;
+    border: 2px dashed #c6d4b8;
+    border-radius: 16px;
+}
+
+.upload-label {
+    color: var(--matcha);
+    font-weight: 600;
+}
+
+.upload-label:hover {
+    background-color: var(--sage);
+}
+
+.drink-details label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark-matcha);
+}
+
+.drink-details input,
+.drink-details select,
+.drink-details textarea {
+    font-family: "Nunito", sans-serif;
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--dark-matcha);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+}
+
+.drink-details input:focus,
+.drink-details select:focus,
+.drink-details textarea:focus {
+    outline: none;
+    border-color: var(--matcha);
+    box-shadow: 0 0 0 3px var(--sage);
+}
+
+#save-drink {
+    font-family: "Nunito", sans-serif;
+    background-color: var(--matcha);
+    font-weight: 700;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+#save-drink:hover {
+    background-color: var(--dark-matcha);
+}
+
+#delete-drink {
+    font-family: "Nunito", sans-serif;
+    background-color: var(--blush);
+    color: var(--rose);
+    font-weight: 600;
+}
+
+#delete-drink:hover {
+    background-color: #eccaca;
+}

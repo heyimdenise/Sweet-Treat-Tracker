@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drink Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-decoration">✿ ♡ ✿</div>
+
+    <h1>Sweet Treat Tracker</h1>
+
+    <p>a little diary of delicious sips</p>
+</header>
+
+    <div class="calendar">
+        <div class="calendar-header">
+            <button id="prev-month">&#10094;</button>
+            <h1 id="month-year">December 2026</h1>
+            <button id="next-month">&#10095;</button>
+        </div>
+
+        <div class="weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <div class="days" id="calendar-days">
+            <!-- Calendar dates will go here -->
+        </div>
+
+        <!-- Monthly statistics -->
+        <div class="monthly-stats">
+
+            <div class="stat-card matcha-stat">
+                <span class="stat-icon">🍵</span>
+                <span class="stat-number" id="matcha-count">0</span>
+                <span class="stat-label">Drinks enjoyed</span>
+            </div>
+
+            <div class="stat-card cafe-stat">
+                <span class="stat-icon">🍽️</span>
+                <span class="stat-number" id="cafe-count">0</span>
+                <span class="stat-label">Cafés visited</span>
+            </div>
+
+        </div>
+
+        <!-- Add Drink Popup -->
+        <div class="modal" id="drink-modal">
+            <div class="modal-content">
+                <button class="close-button" id="close-modal">&times;</button>
+
+                <h2>Add a Drink!</h2>
+                <p id="selected-date"></p>
+
+                
+            <div class="upload-placeholder">
+                <label for="drink-photo" class="upload-label">
+                    <span id="upload-text">📷 Upload your photo here</span>
+                    <img id="photo-preview" alt="Drink preview">
+                </label>
+
+                <input type="file" id="drink-photo" accept="image/*">
+            </div>
+
+
+        <div class="drink-details">
+
+            <label for="drink-name">Drink Name</label>
+            <input type="text" id="drink-name"
+                placeholder="Matcha Latte">
+
+            <label for="cafe-name">Café Name</label>
+            <input type="text" id="cafe-name"
+                placeholder="Where did you get it?">
+
+            <label for="drink-rating">Rating</label>
+            <select id="drink-rating">
+                <option value="">Select a rating</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★</option>
+                <option value="3">★★★</option>
+                <option value="2">★★</option>
+                <option value="1">★</option>
+            </select>
+
+            <label for="drink-notes">Notes (optional)</label>
+            <textarea id="drink-notes"
+                    placeholder="What did you think of it?"></textarea>
+
+            <button id="save-drink">Save</button>
+
+            <button id="delete-drink" type="button">Delete</button>
+
+        </div>
+
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer class="site-footer">
+    made for those who need a sweet treat which we deserve in life ♡
+    </footer>
+
+</body>
+</html>
