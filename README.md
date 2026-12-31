@@ -2,7 +2,7 @@
 
 *a little diary of delicious sips ♡*
 
-Sweet Treat Tracker is a personal digital drink diary designed to capture the little joys of everyday life. From matcha lattes and coffee to boba and smoothies, users can document their favorite drinks, upload photos, rate their experiences, and keep track of the cafés they visit through an interactive calendar.
+Sweet Treat Tracker is a personal digital drink diary designed to capture the little joys of everyday life. From matcha lattes and coffee to boba and smoothies, users can document their favorite drinks, upload photos, rate their experiences, and keep track of the cafés they visit each year through an interactive calendar.
 
 Inspired by a love for café culture and sweet treats, this project combines a cozy, pastel aesthetic with practical web development functionality.
 
