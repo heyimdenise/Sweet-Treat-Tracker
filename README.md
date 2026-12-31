@@ -8,7 +8,7 @@ Inspired by a love for café culture and sweet treats, this project combines a c
 
 [![Visit Sweet Treat Tracker](https://img.shields.io/badge/Visit_Sweet_Treat_Tracker_%E2%99%A1-a66e77?style=for-the-badge)](https://heyimdenise.github.io/Sweet-Treat-Tracker/)
 
-## 🌷 Features
+## Features
 
 - **Interactive Calendar** — Navigate between months and select dates to log drink experiences.
 - **Photo Diary** — Upload drink photos and display them directly on the calendar.
@@ -19,7 +19,7 @@ Inspired by a love for café culture and sweet treats, this project combines a c
 - **User-Friendly Interface** — Enjoy clickable photo upload areas, keyboard shortcuts, and subtle hover animations.
 - **Cozy Aesthetic** — A soft color palette inspired by matcha green, cream, and dusty rose.
 
-## 💻 Technologies Used
+## Technologies Used
 
 [![My Skills](https://skillicons.dev/icons?i=html,css,js)](https://skillicons.dev)
 
@@ -29,7 +29,7 @@ Inspired by a love for café culture and sweet treats, this project combines a c
 - **IndexedDB** — Client-side database for persistent storage
 - **Google Fonts** — Playfair Display and Nunito typography
 
-## 📖 How to Use
+## How to Use
 
 1. Select a date on the calendar.
 2. Upload a photo of your drink.
@@ -40,7 +40,7 @@ Inspired by a love for café culture and sweet treats, this project combines a c
 
 All entries are stored locally in your browser. No account or backend server is required. Clearing your browser's site data may remove saved entries.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 sweet-treat-tracker/
@@ -50,7 +50,7 @@ sweet-treat-tracker/
 └── README.md
 ```
 
-## 🌱 What I Learned
+## What I Learned
 
 Through this project, I gained hands-on experience with:
 
@@ -61,7 +61,7 @@ Through this project, I gained hands-on experience with:
 - Processing stored data to calculate monthly statistics
 - Designing an intuitive and visually cohesive user interface
 
-## 🎀 Future Improvements
+## Future Improvements
 
 - [ ] Mobile-friendly and responsive layouts
 - [ ] Support for multiple drink entries per day
